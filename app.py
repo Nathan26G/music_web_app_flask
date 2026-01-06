@@ -1,6 +1,8 @@
 import os
 from flask import Flask, request
 from lib.database_connection import get_flask_database_connection
+from lib.album_repository import AlbumRepository
+from lib.album import Album
 
 
 # Create a new Flask app
@@ -8,7 +10,22 @@ app = Flask(__name__)
 
 # == Your Routes Here ==
 
-
+@app.route('/albums', methods=['GET'])
+def get_albums():
+  connection = get_flask_database_connection(app)
+  repoistory = AlbumRepository(connection)
+  return '<br>'.join([
+    str(album) for album in repoistory.all()
+  ])
+  
+@app.route('/albums', methods=['POST'])
+def post_albums():
+  connection = get_flask_database_connection(app)
+  repoistory = AlbumRepository(connection)
+  album = Album(None, request.form['title'], request.form['release_year'], request.form['artist_id'])
+  album = repoistory.create(album)
+  return ''
+  
 # These lines start the server if you run this file directly
 # They also start the server configured to use the test database
 # if started in test mode.
