@@ -4,8 +4,22 @@
 -- database state, and that tests don't interfere with each other.
 
 -- First, we must delete (drop) all our tables
+DROP TABLE IF EXISTS artists;
+DROP SEQUENCE IF EXISTS artists_id_seq;
 DROP TABLE IF EXISTS albums;
 DROP SEQUENCE IF EXISTS albums_id_seq;
+
+CREATE SEQUENCE IF NOT EXISTS artists_id_seq;
+CREATE TABLE artists (
+    id SERIAL PRIMARY KEY,
+    name text,
+    genre text
+);
+
+INSERT INTO artists (name, genre) VALUES ('Pixies', 'Rock');
+INSERT INTO artists (name, genre) VALUES ('Muse', 'Rock');
+INSERT INTO artists (name, genre) VALUES ('The Strokes', 'Rock');
+INSERT INTO artists (name, genre) VALUES ('Radiohead', 'Rock');
 
 CREATE SEQUENCE IF NOT EXISTS albums_id_seq;
 CREATE TABLE albums (

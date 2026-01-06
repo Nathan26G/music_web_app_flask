@@ -18,6 +18,10 @@ def test_get_albums(db_connection, web_client):
         "Album(6, In Rainbows, 2007, 4)"
         ])
   
+'''
+POST /albums
+'''  
+
 def test_post_albums(db_connection, web_client):
     db_connection.seed('seeds/music_library.sql')
     response = web_client.post('/albums', data={
@@ -39,4 +43,46 @@ def test_post_albums(db_connection, web_client):
         "Album(5, Trompe le Monde, 1991, 1)",
         "Album(6, In Rainbows, 2007, 4)",
         "Album(7, Hybrid Theory, 2000, 5)"
+        ])
+    
+    
+'''
+GET /albums
+'''
+
+def test_get_artists(db_connection, web_client):
+    db_connection.seed('seeds/music_library.sql')
+    response = web_client.get('/artists')
+    
+    assert response.status_code == 200
+    assert response.data.decode('utf-8') == '<br>'.join([
+        'Artist(1, Pixies, Rock)',
+        'Artist(2, Muse, Rock)',
+        'Artist(3, The Strokes, Rock)',
+        'Artist(4, Radiohead, Rock)'
+        ])
+    
+
+'''
+POST
+'''
+
+def test_post_artists(db_connection, web_client):
+    db_connection.seed('seeds/music_library.sql')
+    response = web_client.post('/artists', data={
+      'name':'Linkin Park',
+      'genre':'Rock'
+    })
+    
+    assert response.status_code == 200
+    
+    response = web_client.get('/artists')
+    
+    assert response.status_code == 200
+    assert response.data.decode('utf-8') == '<br>'.join([
+        'Artist(1, Pixies, Rock)',
+        'Artist(2, Muse, Rock)',
+        'Artist(3, The Strokes, Rock)',
+        'Artist(4, Radiohead, Rock)',
+        'Artist(5, Linkin Park, Rock)'
         ])
