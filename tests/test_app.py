@@ -36,7 +36,10 @@ GET /albums/4
 def test_get_single_album(page, test_web_address):
     page.goto(f'http://{test_web_address}/album/4')
     tag = page.locator('.test')
+    ptag = page.locator('.ptest')
     expect(tag).to_contain_text('The Bends')
+    expect(ptag).to_contain_text('Radiohead')
+    expect(ptag).to_contain_text('1995')
   
 '''
 POST /albums
