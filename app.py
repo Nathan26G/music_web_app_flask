@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request
+from flask import Flask, request, render_template
 from lib.database_connection import get_flask_database_connection
 from lib.album_repository import AlbumRepository
 from lib.album import Album
@@ -19,7 +19,23 @@ def get_albums():
   return '<br>'.join([
     str(album) for album in repoistory.all()
   ])
-  
+
+@app.route('/all_albums', methods=['GET'])
+def get_all_albums():
+  connection = get_flask_database_connection(app)
+  repoistory = AlbumRepository(connection)
+  albums = repoistory.all()
+  return render_template('all_albums.html', albums = albums)
+
+@app.route('/album/<id>', methods=['GET'])
+def get_single_album(id):
+  connection = get_flask_database_connection(app)
+  album_repoistory = AlbumRepository(connection)
+  artist_repository = ArtistRepository(connection)
+  album = album_repoistory.find(id)
+  artist = artist_repository.find(album.artist_id)
+  return render_template('album.html', album = album, artist = artist)
+
 @app.route('/albums', methods=['POST'])
 def post_albums():
   connection = get_flask_database_connection(app)

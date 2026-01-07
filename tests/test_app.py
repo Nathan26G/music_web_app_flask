@@ -1,5 +1,5 @@
 # Tests for your routes go here
-
+from playwright.sync_api import Page, expect
 '''
 GET /albums
 '''
@@ -17,6 +17,26 @@ def test_get_albums(db_connection, web_client):
         "Album(5, Trompe le Monde, 1991, 1)",
         "Album(6, In Rainbows, 2007, 4)"
         ])
+    
+    
+'''
+GET /all_albums
+'''
+
+def test_get_all_albums(page, test_web_address):
+    page.goto(f'http://{test_web_address}/all_albums')
+    tag = page.locator('.test')
+    expect(tag).to_contain_text('The Bends')
+
+
+'''
+GET /albums/4
+'''
+
+def test_get_single_album(page, test_web_address):
+    page.goto(f'http://{test_web_address}/album/4')
+    tag = page.locator('.test')
+    expect(tag).to_contain_text('The Bends')
   
 '''
 POST /albums
@@ -47,7 +67,7 @@ def test_post_albums(db_connection, web_client):
     
     
 '''
-GET /albums
+GET /artists
 '''
 
 def test_get_artists(db_connection, web_client):

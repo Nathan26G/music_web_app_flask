@@ -1,4 +1,5 @@
-import pytest
+import pytest, sys, os, py, random
+from xprocess import ProcessStarter
 from lib.database_connection import DatabaseConnection
 from app import app
 
@@ -11,6 +12,22 @@ def db_connection():
     conn.connect()
     return conn
 
+@pytest.fixture
+def test_web_address(xprocess):
+    python_executable = sys.executable
+    app_file = py.path.local(__file__).dirpath("../app.py")
+    port = str(random.randint(4100, 4199))
+    class Starter(ProcessStarter):
+        env = {"PORT": port, "APP_ENV": "test", **os.environ}
+        pattern = "Debugger PIN"
+        args = [python_executable, app_file]
+
+    xprocess.ensure("flask_test_server", Starter)
+
+    yield f"localhost:{port}"
+
+    xprocess.getinfo("flask_test_server").terminate()
+    
 # We'll also create a fixture for the client we'll use to make test requests.
 @pytest.fixture
 def web_client():

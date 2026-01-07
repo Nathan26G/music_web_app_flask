@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>albums</title>
+  </head>
+  <body>
+    <ol class='test'>
+    {%for album in albums%}
+      <li>
+        <strong>
+        {{album.title}}
+        {{album.release_year}}
+        </strong>
+      </li>
+    {% endfor %}
+    </ol>
+  </body>
+</html>
