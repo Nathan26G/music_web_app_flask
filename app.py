@@ -52,6 +52,20 @@ def get_artists():
     str(artist) for artist in repository.all()
   ])
   
+@app.route('/all_artists', methods=['GET'])
+def get_all_artists():
+  connection = get_flask_database_connection(app)
+  repoistory = ArtistRepository(connection)
+  artists = repoistory.all()
+  return render_template('all_artists.html', artists = artists)
+
+
+@app.route('/artist/<id>', methods=['GET'])
+def get_single_artist(id):
+  connection = get_flask_database_connection(app)
+  artist_repository = ArtistRepository(connection)
+  artist = artist_repository.find(id)
+  return render_template('artist.html', artist = artist)
   
 @app.route('/artists', methods=['POST'])
 def post_artist():

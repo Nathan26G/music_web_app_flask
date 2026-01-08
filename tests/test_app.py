@@ -85,7 +85,27 @@ def test_get_artists(db_connection, web_client):
         'Artist(4, Radiohead, Rock)'
         ])
     
+    
+'''
+GET /all_artists
+'''
 
+def test_get_all_arists(page, test_web_address):
+    page.goto(f'http://{test_web_address}/all_artists')
+    tag = page.locator('.test')
+    expect(tag).to_contain_text('Radiohead')
+    
+    
+'''
+GET /arist/4
+'''
+
+def test_get_single_artist(page, test_web_address):
+    page.goto(f'http://{test_web_address}/artist/4')
+    tag = page.locator('.test')
+    ptag = page.locator('.ptest')
+    expect(tag).to_contain_text('Radiohead')
+    expect(ptag).to_contain_text('Rock')
 '''
 POST
 '''
