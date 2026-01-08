@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request, render_template
+from flask import Flask, request, redirect, render_template
 from lib.database_connection import get_flask_database_connection
 from lib.album_repository import AlbumRepository
 from lib.album import Album
@@ -75,6 +75,18 @@ def post_artist():
     artist = repository.create(artist)
     return''
   
+@app.route('/all_albums/new_album', methods = ['GET'])
+def get_new_book():
+    return render_template('new_album.html')
+
+
+@app.route('/all_albums', methods=['POST'])
+def post_all_albums():
+  connection = get_flask_database_connection(app)
+  repoistory = AlbumRepository(connection)
+  album = Album(None, request.form['title'], request.form['release_year'], request.form['artist_id'])
+  album = repoistory.create(album)
+  return redirect(f'/all_albums')
 # These lines start the server if you run this file directly
 # They also start the server configured to use the test database
 # if started in test mode.

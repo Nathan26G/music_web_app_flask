@@ -70,6 +70,24 @@ def test_post_albums(db_connection, web_client):
     
     
 '''
+POST all_albums
+'''
+
+def test_new_album(db_connection, page, test_web_address):
+     page.set_default_timeout(1000)
+     db_connection.seed('seeds/music_library.sql')
+     page.goto(f'http://{test_web_address}/all_albums')
+     page.click("text='Add new album'")
+     page.fill("input[name=title]", "Hybrid Theory")
+     page.fill("input[name=release_year]", '2000')
+     page.fill("input[name=artist_id]", '5')
+
+     page.click("text='add album'")
+    
+     tag = page.locator('.test')
+     expect(tag).to_contain_text('Hybrid Theory')
+    
+'''
 GET /artists
 '''
 
@@ -107,7 +125,7 @@ def test_get_single_artist(page, test_web_address):
     expect(tag).to_contain_text('Radiohead')
     expect(ptag).to_contain_text('Rock')
 '''
-POST
+POST artists
 '''
 
 def test_post_artists(db_connection, web_client):
