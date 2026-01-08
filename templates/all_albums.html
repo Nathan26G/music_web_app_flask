@@ -4,15 +4,23 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>albums</title>
+  <style>
+    a {
+      color: black;
+      text-decoration: none;
+    }
+  </style>
   </head>
   <body>
     <ol class='test'>
     {%for album in albums%}
       <li>
+      <a href='/album/{{album.id}}'>
         <strong>
         {{album.title}}
         {{album.release_year}}
         </strong>
+      </a>
       </li>
     {% endfor %}
     </ol>
