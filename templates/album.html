@@ -2,15 +2,21 @@
 <html>
   <head>
     <title>{{album.title}}</title>
+      <style>
+      a {
+          color: black;
+          text-decoration: none;
+        }
+    </style>
   </head>
   <body> 
     <h1 class='test'>{{album.title}}</h1>
     <p class ='ptest'>
       Release Year: {{album.release_year}}<br>
-      Artist: {{artist.name}}
+      <a href='/artist/{{artist.id}}'>Artist: {{artist.name}}</a>
     </p>
     <a href='/all_albums'>
-    <button>Back to list</button>
+    <button>To list of albums</button>
     </a>
   </body>
 </html>
