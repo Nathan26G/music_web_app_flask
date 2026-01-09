@@ -147,3 +147,20 @@ def test_post_artists(db_connection, web_client):
         'Artist(4, Radiohead, Rock)',
         'Artist(5, Linkin Park, Rock)'
         ])
+    
+'''
+POST all_artists
+'''
+
+def test_new_artist(db_connection, page, test_web_address):
+     page.set_default_timeout(1000)
+     db_connection.seed('seeds/music_library.sql')
+     page.goto(f'http://{test_web_address}/all_artists')
+     page.click("text='Add new artist'")
+     page.fill("input[name=name]", "Linkin Park")
+     page.fill("input[name=genre]", 'Rock')
+
+     page.click("text='add artist'")
+    
+     tag = page.locator('.test')
+     expect(tag).to_contain_text('Linkin Park')

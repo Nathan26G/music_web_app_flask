@@ -76,7 +76,7 @@ def post_artist():
     return''
   
 @app.route('/all_albums/new_album', methods = ['GET'])
-def get_new_book():
+def get_new_album():
     return render_template('new_album.html')
 
 
@@ -86,10 +86,21 @@ def post_all_albums():
   repoistory = AlbumRepository(connection)
   album = Album(None, request.form['title'], request.form['release_year'], request.form['artist_id'])
   album = repoistory.create(album)
-  return redirect(f'/all_albums')
+  return redirect('/all_albums')
+
+@app.route('/all_artists/new_artist', methods = ['GET'])
+def get_new_artist():
+    return render_template('new_artist.html')
+  
+@app.route('/all_artists', methods=['POST'])
+def post_all_artists():
+  connection = get_flask_database_connection(app)
+  repoistory = ArtistRepository(connection)
+  album = Artist(None, request.form['name'], request.form['genre'])
+  album = repoistory.create(album)
+  return redirect('/all_artists')
 # These lines start the server if you run this file directly
 # They also start the server configured to use the test database
 # if started in test mode.
 if __name__ == '__main__':
     app.run(debug=True, port=int(os.environ.get('PORT', 5001)))
-
